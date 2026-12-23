@@ -1,0 +1,46 @@
+// The guards of the Khmer app itself, for kit/tools/guards.mjs, which says how to read them.
+export default [
+  // The questions
+  ['two answers mean the same', 'test/engine', 'words are alike when a sense is the same', 'js/engine.js', '|| senses(x.en).some(', '|| [].some('],
+  ['two answers are read alike', 'test/engine', 'words are alike when a sense is the same', 'js/engine.js', 'x.km === y.km || x.rom === y.rom || NEAR', 'x.km === y.km || NEAR'],
+  ['two letters with the same foot are offered together', 'test/engine', 'two letters that share a foot', 'js/engine.js', '(c) => [c.id, c.same_foot ?? c.id].toSorted()[0]', '(c) => c.id'],
+  ['a syllable is read with the other series', 'test/engine', 'a syllable has one right reading', 'js/engine.js', 'export const syllable = (c, v, series = c.series)', "export const syllable = (c, v, series = 'a')"],
+  ['the reading of the other series is not among the answers', 'test/engine', 'a syllable has one right reading', 'js/engine.js', 'syllableAt(db, `${right.id}~`), ', ''],
+  ['“Which one is read …?” has two right answers', 'test/engine', 'a syllable has one right reading', 'js/engine.js', 'vowels.filter((v) => v.rom_a !== v.rom_o)', 'vowels'],
+  ['a word to read has a foot that was not taught yet', 'test/engine', 'only letters, vowels, marks and feet', 'js/engine.js', 'pieces(word).every((p) => known.has(p))', 'pieces(word).every((p) => p.length > 1 || known.has(p))'],
+  ['a word to read has letters that were not taught yet', 'test/engine', 'only letters, vowels, marks and feet', 'js/engine.js', 'wordsReadable(db, knownAfter(db, at))', 'wordsReadable(db, knownAfter(db, db.letters.groups.length - 1))'],
+  ['a question to listen to on a phone without a voice', 'test/engine', 'without a voice nothing is asked by ear', 'js/engine.js', "...(speech ? some(of('heard'), fresh, 1)", "...(true ? some(of('heard'), fresh, 1)"],
+  ['the test of a unit is too long', 'test/engine', 'the test of a unit has ten questions', 'js/engine.js', 'spread.slice(0, TEST.length - sentences.length - digits.length)', 'spread.slice(0, TEST.length)'],
+  ['a review stops at a word that is gone', 'test/engine', 'review asks for every card it knows', 'js/engine.js', 'keys.filter((key) => knows(db, key)).map', 'keys.map'],
+  ['a word is found only with the special letters of its reading', 'test/engine', 'may be written in plain letters', 'js/engine.js', ".replace(/ɔ/g, 'o')", ''],
+  ['“today” at the other end of a sentence counts as wrong', 'test/orders', 'at either end counts', 'js/engine.js', 'if (ids.at(-1) === when[0]) return [ids, [when[0], ...rest]];', ''],
+  ['an old address leads nowhere', 'test/contract', 'every address of the old app', 'js/sok-sabay.js', "if (page === 'practice-letters' && known(groups, a))", 'if (false)'],
+  ['a card that people have is about another sign now', 'test/contract', 'still about the same sign', 'data/script.json', '"char": "\u25cc\u17b6"', '"char": "\u25cc\u17b7"'],
+  ['a phone without a voice says nothing about it', 'test/contract', 'a device without a voice is told so', 'js/sheets.js', '${ctx.voice ?', '${true ?'],
+  // Khmer on the page
+  ['a line breaks inside a word', 'test/krama', 'Khmer inside English is one piece', 'js/words.js', '{ apart: true, low:', '{ apart: false, low:'],
+  ['a mark stands without its circle', 'test/krama', 'a mark alone gets its circle', 'js/words.js', "'$1\\u25cc$2'", "'$1$2'"],
+  // The krama
+  ['the first word weaves nothing', 'test/krama', 'the first word weaves a thread', 'css/sok-sabay.css', 'height: max(var(--one), round(down,', 'height: max(0px, round(down,'],
+  ['the cloth is too long on an iPhone', 'test/krama', 'from inside the padding', 'css/sok-sabay.css', '.stretch { position: relative; height: 100cqh; }', '.stretch { position: relative; height: 100%; }'],
+  ['two lengths beside each other have the same checks', 'test/krama', 'neighbors have different checks', 'js/krama.js', '(i + 2 * Math.floor(i / 6)) % PATTERNS', 'i % PATTERNS'],
+  ['the shuttle stays in the first unit', 'test/krama', 'the shuttle lies where', 'js/krama.js', 's.open && !s.done', 's.open'],
+  ['a tassel is tied before its set is learned', 'test/krama', 'a tassel is knotted for every set', 'js/krama.js', "x === 1 ? ' tied'", "x > 0 ? ' tied'"],
+  ['old threads are laid in again', 'test/krama', 'only the new threads', 'js/krama.js', 's.learned - before', 's.learned'],
+  // The look
+  ['a red letter is blue', 'test/krama', 'red letters are red', 'css/sok-sabay.css', '--red: #b3132d', '--red: #23307a'],
+  ['the night is gray', 'test/krama', 'the night is a deep dyed cloth', 'css/sok-sabay.css', '--paper: #2a0c14', '--paper: #1d1f26'],
+  ['pale text', 'kit/test/look', 'text can be read by day', 'css/sok-sabay.css', '--soft:', '--soft: #c9a3ab; --soft-:'],
+  ['a page gets the looks of a sign', 'kit/test/look', 'no page has the name of a piece', 'js/sheets.js', 'letter: { ids: allSigns', 'sign: { ids: allSigns'],
+  ['a letter that the fonts do not have', 'kit/test/fonts', 'every character that the app can show', 'js/sok-sabay.js', "purpose: '", "purpose: '\u0416 "],
+  ['a line cuts off the feet of the letters', 'kit/test/fonts', 'nothing is cut off', 'css/sok-sabay.css', '--script-line: 2.1;', '--script-line: 1.4;'],
+  ['a piece of cloth is too low to tap', 'walk 390x844', 'is small to tap', 'css/sok-sabay.css', 'flex: var(--n) 1 0; min-height: 44px;', 'flex: var(--n) 1 0; min-height: 0;'],
+  ['the word is small on its own page though there is room', 'walk 414x896', 'the writing is small', 'kit/kit.css', '.probe .grow { grid-template-rows: auto; min-height: calc(36 * var(--h)); }', '.probe .grow { grid-template-rows: auto; }'],
+  ['a Khmer word goes on in the next line', 'walk 320x568', 'is broken', 'kit/kit.css', '.whole { white-space: nowrap; }', ''],
+  ['the hem of the cloth covers the reading', 'walk 1280x720', 'too near the border', 'css/sok-sabay.css', '.sign :is(.script, .glyph).high:not(:last-child) { margin-bottom: -0.32em; }', '.sign > :last-child { margin-bottom: -40px; }'],
+  // The site
+  ['a style that is not there', 'kit/test/site', 'every file that a file asks for', 'index.html', 'css/sok-sabay.css', 'css/sok-sabai.css'],
+  ['the letters come from another site', 'kit/test/site', 'nothing is loaded from another site', 'css/sok-sabay.css', "url('../fonts/fonts.css')", "url('https://fonts.example/css')"],
+  ['an icon is not made from its drawing', 'kit/test/site', 'made from the drawings of today', 'icons/icon.svg', '#b3132d', '#b3132e'],
+  ['an old link opens nothing', 'flow', 'an old link opens its page', 'js/sok-sabay.js', "if (page === 'lesson' && known(lessons, a))", 'if (false)'],
+];
