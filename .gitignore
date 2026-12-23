@@ -2,3 +2,5 @@ node_modules/
 .DS_Store
 *.log
 scripts/source/html/
+__pycache__/
+*.pyc
