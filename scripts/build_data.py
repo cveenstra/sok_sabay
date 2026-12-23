@@ -12,10 +12,16 @@ SRC = os.path.join(HERE, 'source')
 V = json.load(open(os.path.join(SRC, 'verified.json')))
 OUT = os.path.join(HERE, '..', 'data')
 
+# Wiktionary gives two readings on one line; the first is used unless it is named here.
+# ពេល "time" is listed as "peel, peil", but in "when" and "sometimes" only as peil: one word, one reading.
+READING = {'ពេល': 'peil'}
+
 def wt(km):
     r = V[km]
     assert r['status'] == 'ok' and r['wt'], f'{km} not verified'
-    return re.split(r'\s*[,/]\s*', r['wt'][0])[0].strip()
+    readings = [x.strip() for x in re.split(r'\s*[,/]\s*', r['wt'][0])]
+    assert READING.get(km, readings[0]) in readings, f'{km}: {READING.get(km)} is not one of {readings}'
+    return READING.get(km, readings[0])
 
 # (id, khmer, english, category, note)
 ITEMS = [
