@@ -10,3 +10,4 @@ jobs:
           node-version: 22
       - run: node scripts/check-data.mjs
       - run: node scripts/check-questions.mjs
+      - run: node --test test/

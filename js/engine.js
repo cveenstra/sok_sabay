@@ -264,8 +264,22 @@ export function rightAnswer(question) {
   }
 }
 
+/** Orders that count as right when a sentence is built. One word for "when" may open or close the sentence. */
+const WHEN = new Set(['now', 'today', 'tomorrow', 'yesterday']);
+export function orders(ids) {
+  const when = ids.filter((id) => WHEN.has(id));
+  if (when.length !== 1 || ids.includes('no')) return [ids];
+  const rest = ids.filter((id) => id !== when[0]);
+  if (ids[0] === when[0]) return [ids, [...rest, when[0]]];
+  if (ids.at(-1) === when[0]) return [ids, [when[0], ...rest]];
+  return [ids];
+}
+
 export function isCorrect(question, answer) {
-  if (question.type === 'build') return Array.isArray(answer) && answer.map((w) => w.km).join(' ') === question.words.map((w) => w.km).join(' ');
+  if (question.type === 'build') {
+    const km = Object.fromEntries(question.words.map((w) => [w.id, w.km]));
+    return Array.isArray(answer) && orders(question.words.map((w) => w.id)).some((ids) => ids.map((id) => km[id]).join(' ') === answer.map((w) => w.km).join(' '));
+  }
   if (question.type === 'match') return answer === true;
   return answer != null && answer === rightAnswer(question);
 }
