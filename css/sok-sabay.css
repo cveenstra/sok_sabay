@@ -137,7 +137,7 @@ p:not(.script, .glyph) .writing { font-size: 1.12em; line-height: 1; }
 .pairs { column-gap: 14px; }
 .option, .half, .page:is(.words, .set, .chart) .parts > :not(.lead, .heading) { box-shadow: 0 0 0 1.5px var(--edge); }
 .option.rest { box-shadow: 0 0 0 1.5px var(--line); }
-.option:is(.right, .wrong) { z-index: 1; } /* its check mark lies over the line that it shares */
+.option kbd { left: 16px; } /* beside the check mark of the answer before it */
 .option:has(small) .glyph { line-height: 1.6; } /* a letter alone, with its name under it */
 .main { position: relative; }
 /* A seam all around. Not a dashed border: Safari draws that only above and below. */

@@ -82,7 +82,7 @@ export const makeSheets = (db) => {
         parts: [
           large(sign(word(it))), ...(it.note ? [`<p>${mixed(it.note)}</p>`] : []),
           ...db.sentences.filter((s) => s.tokens.includes(id)).slice(0, 4).map((s) => `<div class="example">${km(line(db, s))}${sayButton(ctx, line(db, s))}<p>${read(lineRead(db, s))}</p><p>${prose(s.en)}</p></div>`),
-          `<p class="sits">${meter(card)} ${cardLine(card, ctx.today)}</p>`, row('go', `unit/${u.id}`, `<span>Taught in ${prose(u.title)}: ${prose(l.title)}</span>`),
+          `<p class="sits">${meter(card)} ${cardLine(card, ctx.today)}</p>`, row('go', `unit/${u.id}`, `<span>Taught in “${prose(u.title)}”: ${prose(l.title)}</span>`),
         ],
       };
     } },

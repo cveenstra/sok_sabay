@@ -6,9 +6,9 @@
 // its mark says: right after publishing, a server can still give an old file here and
 // there, and a mix of old and new is never kept. The browser tries again later.
 const PREFIX = "sok_sabay-";
-const VERSION = "a48330d4c535";
+const VERSION = "5ccbf0c5e35a";
 const FILES = {
- "css/sok-sabay.css": "0de4ddb27acb38bf",
+ "css/sok-sabay.css": "31e559de4a5dcb33",
  "data/course.json": "1177d30aa1972de6",
  "data/items.json": "8d47188faabd3042",
  "data/letters.json": "e43d7ec2df2019bf",
@@ -28,7 +28,7 @@ const FILES = {
  "js/kinds.js": "de47cf6b4d6681df",
  "js/krama.js": "0d8e3ce04238e8b9",
  "js/main.js": "025933bf54b36980",
- "js/sheets.js": "5493899cbe53422f",
+ "js/sheets.js": "1546bb02c100608b",
  "js/signs.js": "fd529b917354965f",
  "js/sok-sabay.js": "aa4aadaafa95fa75",
  "js/words.js": "62dc3be50b6783c8",
@@ -39,7 +39,7 @@ const FILES = {
  "kit/frame.js": "f196243478492183",
  "kit/html.js": "f723fb8150a54d07",
  "kit/icons.js": "74858aa71a689013",
- "kit/kit.css": "7432d648a7ba7f4c",
+ "kit/kit.css": "2844eb6e03434513",
  "kit/names.js": "1e7712923548cd47",
  "kit/own.js": "8b741ef823bae1b7",
  "kit/pages.js": "d2e44cc7dc69c059",
