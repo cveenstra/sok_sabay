@@ -1,7 +1,7 @@
 """Assemble data/*.json (run: python3 scripts/build_data.py) from the verified Wiktionary / Wikipedia extracts.
-Also builds data/letters.json, the Letters course.
+Also builds data/letters.json, the Letters course, and the table of sentences in SOURCES.md.
 
-Every item's romanisation comes from Wiktionary's WT romanisation for that exact
+Every item's romanization comes from Wiktionary's WT romanization for that exact
 spelling (verified.json). The English gloss is one of the senses Wiktionary lists;
 gloss_check() fails the build if a gloss shares no word with the Wiktionary senses.
 """
@@ -253,7 +253,7 @@ ITEMS = [
 
 NUMBER_VALUES = {}
 
-# Round 2 (October 2026): more topics. Same rule: spelling, romanisation and meaning
+# Round 2 (October 2026): more topics. Same rule: spelling, romanization and meaning
 # must match the word's Wiktionary entry, or the build fails.
 ITEMS += [
     # greetings
@@ -324,17 +324,17 @@ ITEMS += [
     ('rice-field', 'ស្រែ', 'rice field', 'nature', None),
     ('island', 'កោះ', 'island', 'nature', None),
     ('beach', 'ឆ្នេរ', 'beach, shore', 'nature', None),
-    # colours & clothes
-    ('colour', 'ពណ៌', 'colour', 'colour', 'Ends with the mark ៌, which is silent here.'),
-    ('red', 'ក្រហម', 'red', 'colour', None),
-    ('blue', 'ខៀវ', 'blue', 'colour', None),
-    ('green', 'បៃតង', 'green', 'colour', None),
-    ('yellow', 'លឿង', 'yellow', 'colour', None),
-    ('white', 'ស', 'white', 'colour', 'Also a letter of the alphabet.'),
-    ('black', 'ខ្មៅ', 'black', 'colour', None),
-    ('grey', 'ប្រផេះ', 'grey', 'colour', None),
-    ('pink', 'ផ្កាឈូក', 'lotus flower; pink', 'colour', 'Pink is ពណ៌ផ្កាឈូក, "lotus colour".'),
-    ('gold', 'មាស', 'gold', 'colour', None),
+    # colors & clothes
+    ('colour', 'ពណ៌', 'color', 'color', 'Ends with the mark ៌, which is silent here.'),
+    ('red', 'ក្រហម', 'red', 'color', None),
+    ('blue', 'ខៀវ', 'blue', 'color', None),
+    ('green', 'បៃតង', 'green', 'color', None),
+    ('yellow', 'លឿង', 'yellow', 'color', None),
+    ('white', 'ស', 'white', 'color', 'Also a letter of the alphabet.'),
+    ('black', 'ខ្មៅ', 'black', 'color', None),
+    ('grey', 'ប្រផេះ', 'gray', 'color', None),
+    ('pink', 'ផ្កាឈូក', 'lotus flower; pink', 'color', 'Pink is ពណ៌ផ្កាឈូក, "lotus color".'),
+    ('gold', 'មាស', 'gold', 'color', None),
     ('shirt', 'អាវ', 'shirt', 'clothes', None),
     ('trousers', 'ខោ', 'trousers', 'clothes', None),
     ('shoes', 'ស្បែកជើង', 'shoes', 'clothes', 'Literally "skin + foot".'),
@@ -587,7 +587,7 @@ ITEMS += [
 NUMBER_VALUES.update({'ten-thousand': 10000, 'hundred-thousand': 100000, 'million': 1000000})
 
 # Compound numbers, written per Wikipedia (Khmer language § Numerals: "intermediate
-# numbers are formed by compounding the above elements"). Romanisation = the WT forms of the parts.
+# numbers are formed by compounding the above elements"). Romanization = the WT forms of the parts.
 COMPOUND_NUMBERS = [
     ('eleven', ['ដប់', 'មួយ'], 11, 'eleven'),
     ('fifteen', ['ដប់', 'ប្រាំ'], 15, 'fifteen'),
@@ -692,7 +692,7 @@ SENTENCES = [
     ('hot-today', ['ថ្ងៃនេះ', 'ក្ដៅ', 'ណាស់'], 'It is very hot today.', 'composed: pattern adjective + ណាស់ (' + WPA + ')'),
     ('market-far', ['ផ្សារ', 'ឆ្ងាយ', 'ទេ'], 'Is the market far?', 'composed: yes/no question with ទេ (' + WP + ')'),
     ('two-cats', ['ឆ្មា', 'ពីរ'], 'two cats', 'composed: pattern of "two dogs" (wikipedia:Khmer language § Nouns and pronouns)'),
-    ('like-red', ['ខ្ញុំ', 'ចូលចិត្ត', 'ពណ៌', 'ក្រហម'], 'I like the colour red.', 'composed: subject + verb + object (' + WP + ')'),
+    ('like-red', ['ខ្ញុំ', 'ចូលចិត្ត', 'ពណ៌', 'ក្រហម'], 'I like the color red.', 'composed: subject + verb + object (' + WP + ')'),
     ('elephant-big', ['ដំរី', 'ធំ', 'ណាស់'], 'The elephant is very big.', 'composed: pattern adjective + ណាស់ (' + WPA + ')'),
     ('im-teacher', ['ខ្ញុំ', 'ជា', 'គ្រូបង្រៀន'], 'I am a teacher.', 'composed: noun + ជា + noun (wiktionary:ជា, "to be")'),
     ('want-coffee-q', ['តើ', 'អ្នក', 'ចង់', 'ផឹក', 'កាហ្វេ', 'ទេ'], 'Do you want to drink coffee?', 'composed: pattern of "do you speak English" (wiktionary)'),
@@ -712,9 +712,14 @@ for i, c in enumerate(cons_raw):
            'ipa': c['ipa'], 'value': c['value_ungegn'], 'series': c['series']}
     if c['subscript'] != c['char']: con['sub'] = '◌' + c['subscript']  # ឡ has no subscript form
     consonants.append(con)
+# Where Wikipedia's table of vowels is wrong: the sound after an a-series letter, and after an o-series one.
+# ៃ has "[ej]" and "[aj]" there, which fits neither its own spelling in the same row (ai, ey) nor the words:
+# Wiktionary has ដៃ "hand" /ɗaj/ and ព្រៃ "forest" /prɨj/ (both pages read on 2026-12-23).
+VOWEL_IPA = {'ៃ': ('[aj]', '[ɨj]')}
 vow_raw = [v for v in json.load(open(os.path.join(SRC, 'vowels_raw.json'))) if v['vowel'] != '(none)']
-vowels = [{'id': f'v{i+1:02d}', 'char': '◌' + v['vowel'], 'example': v['example'], 'ipa_a': v['ipa_a'],
-           'ipa_o': v['ipa_o'], 'rom_a': v['ungegn_a'], 'rom_o': v['ungegn_o']} for i, v in enumerate(vow_raw)]
+vow_ipa = lambda v: VOWEL_IPA.get(v['vowel'], (v['ipa_a'], v['ipa_o']))
+vowels = [{'id': f'v{i+1:02d}', 'char': '◌' + v['vowel'], 'example': v['example'], 'ipa_a': vow_ipa(v)[0],
+           'ipa_o': vow_ipa(v)[1], 'rom_a': v['ungegn_a'], 'rom_o': v['ungegn_o']} for i, v in enumerate(vow_raw)]
 digit_words = ['សូន្យ', 'មួយ', 'ពីរ', 'បី', 'បួន', 'ប្រាំ', 'ប្រាំមួយ', 'ប្រាំពីរ', 'ប្រាំបី', 'ប្រាំបួន']
 digit_list = [{'id': f'd{n}', 'char': chr(0x17E0 + n), 'value': n, 'word': digit_words[n], 'word_rom': wt(digit_words[n]),
                'word_item': by_km[digit_words[n]]} for n in range(10)]
@@ -751,12 +756,18 @@ MARK_SUMMARY = {  # short paraphrases of the "Function" column of Wikipedia's di
     '៍': 'Written over a final consonant to show it is silent.',
     '័': 'In some Sanskrit and Pali loanwords: marks a particular short vowel.',
 }
+MARK_SHORT = {  # the same in a few words, for a button
+    'ំ': 'adds a final m', 'ះ': 'adds a final h', 'ៈ': 'a short vowel, then a glottal stop',
+    '៉': 'turns o-series letters into a-series', '៊': 'turns a-series letters into o-series',
+    '់': 'makes the vowel before it short', '៌': 'silent, in words from Sanskrit', '៍': 'makes its letter silent',
+    '័': 'a short vowel, in words from Sanskrit and Pali',
+}
 diac_raw = {d['char']: d for d in json.load(open(os.path.join(SRC, 'diacritics_raw.json')))}
 marks = []
 for i, ch in enumerate(['ំ', 'ះ', 'ៈ', '់', '៉', '៊', '៍', '៌', '័']):
     d = diac_raw[ch]
     m = {'id': f'm{i+1:02d}', 'char': ch, 'shown': '◌' + ch, 'name_km': d['name_km'].split(' ')[0],
-         'name_rom': re.split(r'["“]', d['name_rom'])[0].strip() if ch != '៌' else d['name_rom'].split(' ')[0], 'summary': MARK_SUMMARY[ch]}
+         'name_rom': re.split(r'["“]', d['name_rom'])[0].strip() if ch != '៌' else d['name_rom'].split(' ')[0], 'summary': MARK_SUMMARY[ch], 'short': MARK_SHORT[ch]}
     ex = example_with([ch])
     if ex: m['example'] = ex
     marks.append(m)
@@ -765,6 +776,11 @@ for c in consonants:  # an example word for each subscript
     if 'sub' in c:
         ex = example_with(['្' + c['char']])
         if ex: c['cluster'] = ex
+# "ដ dâ and ត tâ have the same subscript form. In initial clusters this subscript is always pronounced [ɗ]" (Wikipedia: Khmer script)
+SAME_FOOT = [('ដ', 'ត')]
+for pair in SAME_FOOT:
+    one, two = [next(c for c in consonants if c['char'] == ch) for ch in pair]
+    one['same_foot'], two['same_foot'] = two['id'], one['id']
 
 # ---- letters course: small sets, Duolingo "Letters" style ----
 C = lambda *chars: [c['id'] for c in consonants if c['char'] in chars]
@@ -798,7 +814,7 @@ letter_groups = [
     {'id': 'i2', 'title': 'ឫ ឬ ឭ ឮ', 'indep': IV('ឫ', 'ឬ', 'ឭ', 'ឮ')},
     {'id': 'i3', 'title': 'ឯ ឰ ឱ ឳ', 'indep': IV('ឯ', 'ឰ', 'ឱ', 'ឳ')},
     {'id': 's1', 'title': 'Subscripts 1', 'subs': subs_ranked[0:5], 'tip': 'In a cluster, the second consonant is written as a small "foot" under the first.'},
-    {'id': 's2', 'title': 'Subscripts 2', 'subs': subs_ranked[5:10]},
+    {'id': 's2', 'title': 'Subscripts 2', 'subs': subs_ranked[5:10], 'tip': 'ដ and ត have the same foot. At the start of a word it is read as ដ.'},
     {'id': 's3', 'title': 'Subscripts 3', 'subs': subs_ranked[10:15]},
     {'id': 'n1', 'title': '០ ១ ២ ៣ ៤', 'digits': ['d0', 'd1', 'd2', 'd3', 'd4'], 'tip': 'Khmer digits work just like Western ones: ១២ is 12.'},
     {'id': 'n2', 'title': '៥ ៦ ៧ ៨ ៩', 'digits': ['d5', 'd6', 'd7', 'd8', 'd9']},
@@ -820,122 +836,122 @@ letters = {'sections': [
 # ---- word course: topics split into lessons of at most four new words ----
 UNITS = [
     ('u1', 'Hello!', 'Greetings, thanks, yes and no', 'សួស្តី', [
-        ('Hello & thanks', '👋', ['សួស្តី', 'អរគុណ', 'លាហើយ'], 'Start here: three words. Each one is shown on a card before you practise it.'),
-        ('Yes & no', '✅', ['បាទ', 'ចាស', 'ទេ', 'អត់អី'], 'Men say បាទ baat for yes; women say ចាស caah.'),
-        ('Sorry & please', '🙏', ['សូមទោស', 'សុំទោស', 'មិនអីទេ', 'សូម', 'អញ្ជើញ'], None),
-        ('Respectful greetings', '🪷', ['ជម្រាបសួរ', 'ជម្រាបលា', 'សំពះ', 'អរុណសួស្តី', 'រាត្រីសួស្ដី', 'លាសិនហើយ', 'ស្វាគមន៍', 'សំណាងល្អ'],
+        ('Hello & thanks', ['សួស្តី', 'អរគុណ', 'លាហើយ'], 'Start here: three words. Each one is shown on a card before you practice it.'),
+        ('Yes & no', ['បាទ', 'ចាស', 'ទេ', 'អត់អី'], 'Men say បាទ baat for yes; women say ចាស caah.'),
+        ('Sorry & please', ['សូមទោស', 'សុំទោស', 'មិនអីទេ', 'សូម', 'អញ្ជើញ'], None),
+        ('Respectful greetings', ['ជម្រាបសួរ', 'ជម្រាបលា', 'សំពះ', 'អរុណសួស្តី', 'រាត្រីសួស្ដី', 'លាសិនហើយ', 'ស្វាគមន៍', 'សំណាងល្អ'],
          'ជម្រាបសួរ is the respectful hello, said with a sampeah: palms together in front of the chest.'),
-        ('How are you?', '😊', ['សុខ', 'សប្បាយ', 'ជា', 'ឈ្មោះ'], 'សុខសប្បាយ sok sapbaay means "well and happy".'),
+        ('How are you?', ['សុខ', 'សប្បាយ', 'ជា', 'ឈ្មោះ'], 'សុខសប្បាយ sok sapbaay means "well and happy".'),
     ]),
     ('u2', 'You & me', 'Saying I, you, he and she', 'ខ្ញុំ', [
-        ('I & you', '🧑', ['ខ្ញុំ', 'អ្នក', 'ឯង', 'យើង'], None),
-        ('Family words for "you"', '🫶', ['បង', 'ប្អូន', 'លោក', 'លោកស្រី', 'ពូ', 'មីង'],
+        ('I & you', ['ខ្ញុំ', 'អ្នក', 'ឯង', 'យើង'], None),
+        ('Family words for "you"', ['បង', 'ប្អូន', 'លោក', 'លោកស្រី', 'ពូ', 'មីង'],
          'Khmer uses family words for "you": បង for someone a bit older, ប្អូន for someone younger.'),
-        ('Other people', '👥', ['គាត់', 'ពួកគេ', 'មនុស្ស', 'ភ្ញៀវ', 'ប្រុស', 'ស្រី'], None),
-        ('Who & what', '❔', ['តើ', 'អ្វី', 'នរណា', 'មិត្តភក្តិ'], 'តើ at the start of a sentence makes it a polite question.'),
+        ('Other people', ['គាត់', 'ពួកគេ', 'មនុស្ស', 'ភ្ញៀវ', 'ប្រុស', 'ស្រី'], None),
+        ('Who & what', ['តើ', 'អ្វី', 'នរណា', 'មិត្តភក្តិ'], 'តើ at the start of a sentence makes it a polite question.'),
     ]),
     ('u3', 'Numbers', 'Khmer digits and counting to a million', '១ ២ ៣', [
-        ('Zero to three', '០', ['សូន្យ', 'មួយ', 'ពីរ', 'បី'], 'Khmer has its own digits, ០ to ៩.', ['d0', 'd1', 'd2', 'd3']),
-        ('Four to seven', '៤', ['បួន', 'ប្រាំ', 'ប្រាំមួយ', 'ប្រាំពីរ'], 'Six and seven are "five-one" and "five-two".', ['d4', 'd5', 'd6', 'd7']),
-        ('Eight to ten', '៨', ['ប្រាំបី', 'ប្រាំបួន', 'ដប់', 'លេខ'], None, ['d8', 'd9']),
-        ('Tens', '២០', ['ម្ភៃ', 'សាមសិប', 'សែសិប', 'ហាសិប', 'ហុកសិប', 'ចិតសិប', 'ប៉ែតសិប', 'កៅសិប'], None),
-        ('Hundreds & more', '១០០', ['រយ', 'ពាន់', 'ម៉ឺន', 'សែន', 'លាន'], 'ម៉ឺន is ten thousand and សែន a hundred thousand: Khmer has single words for both.'),
-        ('Building numbers', '២១', ['ដប់មួយ', 'ដប់ប្រាំ', 'ម្ភៃមួយ', 'មួយរយ', 'មួយពាន់', 'កន្លះ'], 'Numbers in between are built from the parts: ម្ភៃ (20) + មួយ (1) = 21.'),
+        ('Zero to three', ['សូន្យ', 'មួយ', 'ពីរ', 'បី'], 'Khmer has its own digits, ០ to ៩.', ['d0', 'd1', 'd2', 'd3']),
+        ('Four to seven', ['បួន', 'ប្រាំ', 'ប្រាំមួយ', 'ប្រាំពីរ'], 'Six and seven are "five-one" and "five-two".', ['d4', 'd5', 'd6', 'd7']),
+        ('Eight to ten', ['ប្រាំបី', 'ប្រាំបួន', 'ដប់', 'លេខ'], None, ['d8', 'd9']),
+        ('Tens', ['ម្ភៃ', 'សាមសិប', 'សែសិប', 'ហាសិប', 'ហុកសិប', 'ចិតសិប', 'ប៉ែតសិប', 'កៅសិប'], None),
+        ('Hundreds & more', ['រយ', 'ពាន់', 'ម៉ឺន', 'សែន', 'លាន'], 'ម៉ឺន is ten thousand and សែន a hundred thousand: Khmer has single words for both.'),
+        ('Building numbers', ['ដប់មួយ', 'ដប់ប្រាំ', 'ម្ភៃមួយ', 'មួយរយ', 'មួយពាន់', 'កន្លះ'], 'Numbers in between are built from the parts: ម្ភៃ (20) + មួយ (1) = 21.'),
     ]),
     ('u4', 'Food & drink', 'Order, taste and eat', 'ម្ហូប', [
-        ('Rice & water', '🍚', ['បាយ', 'ទឹក', 'ម្ហូប', 'អាហារ'], 'បាយ is cooked rice, and also "a meal".'),
-        ('Meat & fish', '🍗', ['ត្រី', 'សាច់', 'មាន់', 'សាច់មាន់', 'សាច់គោ', 'សាច់ជ្រូក', 'ក្ដាម', 'បង្គា'], 'សាច់ means meat: សាច់ + គោ (cow) = beef.'),
-        ('Fruit & vegetables', '🥭', ['បន្លែ', 'ផ្លែឈើ', 'ចេក', 'ស្វាយ', 'ដូង', 'ក្រូច', 'ល្ហុង', 'ម្នាស់', 'ឪឡឹក'], None),
-        ('Drinks', '☕', ['កាហ្វេ', 'តែ', 'ទឹកកក', 'ទឹកដោះគោ', 'ស្រា'], None),
-        ('In the kitchen', '🧂', ['អង្ករ', 'ស្ករ', 'អំបិល', 'ម្ទេស', 'ខ្ទឹម', 'ទឹកត្រី', 'ប្រហុក'], None),
-        ('Dishes', '🍜', ['នំបុ័ង', 'គុយទាវ', 'ស៊ុប', 'បបរ', 'នំ', 'ភោជនីយដ្ឋាន'], None),
-        ('Tastes', '😋', ['ឆ្ងាញ់', 'ណាស់', 'ផ្អែម', 'ហឹរ', 'ជូរ', 'ប្រៃ', 'ល្វីង'], 'ណាស់ "very" comes after the describing word: ឆ្ងាញ់ណាស់ = very delicious.'),
-        ('Hungry & full', '🍽️', ['ញ៉ាំ', 'ផឹក', 'ឃ្លាន', 'ស្រេក', 'ឆ្អែត'], None),
+        ('Rice & water', ['បាយ', 'ទឹក', 'ម្ហូប', 'អាហារ'], 'បាយ is cooked rice, and also "a meal".'),
+        ('Meat & fish', ['ត្រី', 'សាច់', 'មាន់', 'សាច់មាន់', 'សាច់គោ', 'សាច់ជ្រូក', 'ក្ដាម', 'បង្គា'], 'សាច់ means meat: សាច់ + គោ (cow) = beef.'),
+        ('Fruit & vegetables', ['បន្លែ', 'ផ្លែឈើ', 'ចេក', 'ស្វាយ', 'ដូង', 'ក្រូច', 'ល្ហុង', 'ម្នាស់', 'ឪឡឹក'], None),
+        ('Drinks', ['កាហ្វេ', 'តែ', 'ទឹកកក', 'ទឹកដោះគោ', 'ស្រា'], None),
+        ('In the kitchen', ['អង្ករ', 'ស្ករ', 'អំបិល', 'ម្ទេស', 'ខ្ទឹម', 'ទឹកត្រី', 'ប្រហុក'], None),
+        ('Dishes', ['នំបុ័ង', 'គុយទាវ', 'ស៊ុប', 'បបរ', 'នំ', 'ភោជនីយដ្ឋាន'], None),
+        ('Tastes', ['ឆ្ងាញ់', 'ណាស់', 'ផ្អែម', 'ហឹរ', 'ជូរ', 'ប្រៃ', 'ល្វីង'], 'ណាស់ "very" comes after the describing word: ឆ្ងាញ់ណាស់ = very delicious.'),
+        ('Hungry & full', ['ញ៉ាំ', 'ផឹក', 'ឃ្លាន', 'ស្រេក', 'ឆ្អែត'], None),
     ]),
     ('u5', 'Shopping', 'Prices, paying and bargaining', 'ផ្សារ', [
-        ('At the market', '🛒', ['ផ្សារ', 'ទិញ', 'លក់', 'លុយ', 'ប្រាក់'], None),
-        ('Prices', '💵', ['រៀល', 'ដុល្លារ', 'ថ្លៃ', 'ថោក', 'ប៉ុន្មាន', 'តម្លៃ'], 'ថ្លៃ is both "price" and "expensive", so ថ្លៃប៉ុន្មាន? is "how much?".'),
-        ('Bargaining', '🤝', ['បញ្ចុះតម្លៃ', 'ពេក', 'ថែម', 'ដូរ', 'យក', 'ឲ្យ', 'បង់', 'ចាយ'], None),
-        ('At the shop', '🏬', ['ផ្សារទំនើប', 'អតិថិជន', 'អ្នកលក់', 'គីឡូ', 'ទាំងអស់'], None),
+        ('At the market', ['ផ្សារ', 'ទិញ', 'លក់', 'លុយ', 'ប្រាក់'], None),
+        ('Prices', ['រៀល', 'ដុល្លារ', 'ថ្លៃ', 'ថោក', 'ប៉ុន្មាន', 'តម្លៃ'], 'ថ្លៃ is both "price" and "expensive", so ថ្លៃប៉ុន្មាន? is "how much?".'),
+        ('Bargaining', ['បញ្ចុះតម្លៃ', 'ពេក', 'ថែម', 'ដូរ', 'យក', 'ឲ្យ', 'បង់', 'ចាយ'], None),
+        ('At the shop', ['ផ្សារទំនើប', 'អតិថិជន', 'អ្នកលក់', 'គីឡូ', 'ទាំងអស់'], None),
     ]),
-    ('u6', 'Colours & clothes', 'Red, blue, shirts and shoes', 'ពណ៌', [
-        ('Colours', '🎨', ['ពណ៌', 'ក្រហម', 'ខៀវ', 'បៃតង', 'លឿង', 'ស', 'ខ្មៅ', 'ប្រផេះ', 'ផ្កាឈូក', 'មាស'], 'Colours often follow ពណ៌ "colour": ពណ៌ក្រហម = the colour red.'),
-        ('Clothes', '👕', ['អាវ', 'ខោ', 'ស្បែកជើង', 'មួក', 'វ៉ែនតា', 'កាបូប', 'ទំហំ', 'ស្លៀក'], None),
+    ('u6', 'Colors & clothes', 'Red, blue, shirts and shoes', 'ពណ៌', [
+        ('Colors', ['ពណ៌', 'ក្រហម', 'ខៀវ', 'បៃតង', 'លឿង', 'ស', 'ខ្មៅ', 'ប្រផេះ', 'ផ្កាឈូក', 'មាស'], 'Colors often follow ពណ៌ "color": ពណ៌ក្រហម = the color red.'),
+        ('Clothes', ['អាវ', 'ខោ', 'ស្បែកជើង', 'មួក', 'វ៉ែនតា', 'កាបូប', 'ទំហំ', 'ស្លៀក'], None),
     ]),
     ('u7', 'Family', 'Parents, brothers and sisters', 'គ្រួសារ', [
-        ('Parents & children', '👪', ['ឪពុក', 'ម្ដាយ', 'ឪពុកម្ដាយ', 'កូន', 'ប្ដី', 'ប្រពន្ធ', 'គ្រួសារ'], None),
-        ('Brothers & sisters', '👫', ['បងប្រុស', 'បងស្រី', 'ប្អូនប្រុស', 'ប្អូនស្រី'], 'Siblings are named by age first: បង older, ប្អូន younger, then ប្រុស male or ស្រី female.'),
-        ('Old & young', '🧓', ['យាយ', 'តា', 'ចៅ', 'ក្មេង'], None),
+        ('Parents & children', ['ឪពុក', 'ម្ដាយ', 'ឪពុកម្ដាយ', 'កូន', 'ប្ដី', 'ប្រពន្ធ', 'គ្រួសារ'], None),
+        ('Brothers & sisters', ['បងប្រុស', 'បងស្រី', 'ប្អូនប្រុស', 'ប្អូនស្រី'], 'Siblings are named by age first: បង older, ប្អូន younger, then ប្រុស male or ស្រី female.'),
+        ('Old & young', ['យាយ', 'តា', 'ចៅ', 'ក្មេង'], None),
     ]),
     ('u8', 'Body & health', 'Head to toe, and seeing a doctor', 'ខ្លួន', [
-        ('Head & face', '🙂', ['ក្បាល', 'មុខ', 'ភ្នែក', 'ត្រចៀក', 'ច្រមុះ', 'មាត់', 'ធ្មេញ', 'អណ្ដាត', 'សក់'], None),
-        ('Arms & legs', '🦵', ['ខ្លួន', 'ក', 'ដៃ', 'ជើង', 'ម្រាមដៃ', 'ស្មា', 'ជង្គង់', 'ពោះ', 'ខ្នង'], None),
-        ('Inside the body', '🫀', ['បេះដូង', 'ឈាម', 'ស្បែក', 'ឆ្អឹង'], None),
-        ('Feeling sick', '🤒', ['ឈឺ', 'ឈឺក្បាល', 'គ្រុន', 'ក្អក'], None),
-        ('Seeing a doctor', '🏥', ['ពេទ្យ', 'គ្រូពេទ្យ', 'វេជ្ជបណ្ឌិត', 'មន្ទីរពេទ្យ', 'ថ្នាំ', 'ឱសថស្ថាន'], None),
+        ('Head & face', ['ក្បាល', 'មុខ', 'ភ្នែក', 'ត្រចៀក', 'ច្រមុះ', 'មាត់', 'ធ្មេញ', 'អណ្ដាត', 'សក់'], None),
+        ('Arms & legs', ['ខ្លួន', 'ក', 'ដៃ', 'ជើង', 'ម្រាមដៃ', 'ស្មា', 'ជង្គង់', 'ពោះ', 'ខ្នង'], None),
+        ('Inside the body', ['បេះដូង', 'ឈាម', 'ស្បែក', 'ឆ្អឹង'], None),
+        ('Feeling sick', ['ឈឺ', 'ឈឺក្បាល', 'គ្រុន', 'ក្អក'], None),
+        ('Seeing a doctor', ['ពេទ្យ', 'គ្រូពេទ្យ', 'វេជ្ជបណ្ឌិត', 'មន្ទីរពេទ្យ', 'ថ្នាំ', 'ឱសថស្ថាន'], None),
     ]),
     ('u9', 'Time', 'Days, months and the clock', 'ពេល', [
-        ('Today & tomorrow', '🌅', ['ថ្ងៃ', 'ថ្ងៃនេះ', 'ម្សិលមិញ', 'ស្អែក', 'ឥឡូវ'], None),
-        ('Times of day', '🌇', ['ព្រឹក', 'ថ្ងៃត្រង់', 'រសៀល', 'ល្ងាច', 'យប់'], None),
-        ('The clock', '🕗', ['ម៉ោង', 'នាទី', 'ពេល', 'សប្តាហ៍', 'ខែ', 'ឆ្នាំ', 'អាយុ'], None),
-        ('Days of the week', '📅', ['ថ្ងៃច័ន្ទ', 'ថ្ងៃអង្គារ', 'ថ្ងៃពុធ', 'ថ្ងៃព្រហស្បតិ៍', 'ថ្ងៃសុក្រ', 'ថ្ងៃសៅរ៍', 'ថ្ងៃអាទិត្យ'], 'Every day starts with ថ្ងៃ thngay, "day".'),
-        ('Months', '🗓️', ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'], None),
-        ('Before & after', '⏱️', ['មុន', 'ក្រោយ', 'ឆាប់', 'យឺត', 'រួច', 'ជានិច្ច', 'ពេលខ្លះ', 'ម្ដង', 'ម្ដងទៀត'], None),
+        ('Today & tomorrow', ['ថ្ងៃ', 'ថ្ងៃនេះ', 'ម្សិលមិញ', 'ស្អែក', 'ឥឡូវ'], None),
+        ('Times of day', ['ព្រឹក', 'ថ្ងៃត្រង់', 'រសៀល', 'ល្ងាច', 'យប់'], None),
+        ('The clock', ['ម៉ោង', 'នាទី', 'ពេល', 'សប្តាហ៍', 'ខែ', 'ឆ្នាំ', 'អាយុ'], None),
+        ('Days of the week', ['ថ្ងៃច័ន្ទ', 'ថ្ងៃអង្គារ', 'ថ្ងៃពុធ', 'ថ្ងៃព្រហស្បតិ៍', 'ថ្ងៃសុក្រ', 'ថ្ងៃសៅរ៍', 'ថ្ងៃអាទិត្យ'], 'Every day starts with ថ្ងៃ thngay, "day".'),
+        ('Months', ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'], None),
+        ('Before & after', ['មុន', 'ក្រោយ', 'ឆាប់', 'យឺត', 'រួច', 'ជានិច្ច', 'ពេលខ្លះ', 'ម្ដង', 'ម្ដងទៀត'], None),
     ]),
     ('u10', 'Weather & nature', 'Rain, sun, rivers and trees', 'អាកាសធាតុ', [
-        ('Weather', '⛅', ['អាកាសធាតុ', 'ភ្លៀង', 'ខ្យល់', 'ពពក', 'មេឃ', 'ផ្គរ', 'ទឹកជំនន់', 'រដូវ'], None),
-        ('Sun & stars', '☀️', ['ព្រះអាទិត្យ', 'ព្រះច័ន្ទ', 'ផ្កាយ', 'ភ្លឺ', 'ងងឹត'], None),
-        ('Hot & cold', '🌡️', ['ក្ដៅ', 'ត្រជាក់', 'រងា', 'សើម', 'ស្ងួត'], None),
-        ('Nature', '🌳', ['ដើមឈើ', 'ផ្កា', 'ទន្លេ', 'សមុទ្រ', 'ភ្នំ', 'បឹង', 'ព្រៃ', 'ដី', 'ថ្ម', 'ស្រែ', 'កោះ', 'ឆ្នេរ'], None),
+        ('Weather', ['អាកាសធាតុ', 'ភ្លៀង', 'ខ្យល់', 'ពពក', 'មេឃ', 'ផ្គរ', 'ទឹកជំនន់', 'រដូវ'], None),
+        ('Sun & stars', ['ព្រះអាទិត្យ', 'ព្រះច័ន្ទ', 'ផ្កាយ', 'ភ្លឺ', 'ងងឹត'], None),
+        ('Hot & cold', ['ក្ដៅ', 'ត្រជាក់', 'រងា', 'សើម', 'ស្ងួត'], None),
+        ('Nature', ['ដើមឈើ', 'ផ្កា', 'ទន្លេ', 'សមុទ្រ', 'ភ្នំ', 'បឹង', 'ព្រៃ', 'ដី', 'ថ្ម', 'ស្រែ', 'កោះ', 'ឆ្នេរ'], None),
     ]),
     ('u11', 'Getting around', 'Directions, places and transport', 'ផ្លូវ', [
-        ('Directions', '🧭', ['ឆ្វេង', 'ស្ដាំ', 'ត្រង់', 'បត់', 'ឈប់', 'ត្រឡប់'], None),
-        ('Where is it?', '📍', ['នៅ', 'ឯណា', 'ណា', 'ជិត', 'ឆ្ងាយ', 'ពី'], None),
-        ('In & out', '↔️', ['ខាងលើ', 'ខាងមុខ', 'ខាងក្រោយ', 'ក្នុង', 'ក្រៅ'], None),
-        ('Places', '🏯', ['ផ្ទះ', 'សណ្ឋាគារ', 'បង្គន់', 'សាលារៀន', 'វត្ត', 'ទីក្រុង', 'ផ្លូវ', 'ធនាគារ', 'ប្រៃសណីយ៍', 'ស្ថានីយ'], None),
-        ('Cambodia', '🛕', ['កម្ពុជា', 'ភ្នំពេញ', 'សៀមរាប', 'អង្គរវត្ត', 'ខ្មែរ', 'ប្រទេស', 'ភូមិ', 'ខេត្ត', 'ផែនទី'], None),
-        ('Transport', '🛵', ['ឡាន', 'ម៉ូតូ', 'កង់', 'ឡានក្រុង', 'យន្តហោះ', 'ទូក', 'ជិះ'], None),
-        ('Travelling', '🧳', ['ទៅ', 'មក', 'ដើរ', 'រង់ចាំ', 'សំបុត្រ', 'លិខិតឆ្លងដែន'], None),
+        ('Directions', ['ឆ្វេង', 'ស្ដាំ', 'ត្រង់', 'បត់', 'ឈប់', 'ត្រឡប់'], None),
+        ('Where is it?', ['នៅ', 'ឯណា', 'ណា', 'ជិត', 'ឆ្ងាយ', 'ពី'], None),
+        ('In & out', ['ខាងលើ', 'ខាងមុខ', 'ខាងក្រោយ', 'ក្នុង', 'ក្រៅ'], None),
+        ('Places', ['ផ្ទះ', 'សណ្ឋាគារ', 'បង្គន់', 'សាលារៀន', 'វត្ត', 'ទីក្រុង', 'ផ្លូវ', 'ធនាគារ', 'ប្រៃសណីយ៍', 'ស្ថានីយ'], None),
+        ('Cambodia', ['កម្ពុជា', 'ភ្នំពេញ', 'សៀមរាប', 'អង្គរវត្ត', 'ខ្មែរ', 'ប្រទេស', 'ភូមិ', 'ខេត្ត', 'ផែនទី'], None),
+        ('Transport', ['ឡាន', 'ម៉ូតូ', 'កង់', 'ឡានក្រុង', 'យន្តហោះ', 'ទូក', 'ជិះ'], None),
+        ('Traveling', ['ទៅ', 'មក', 'ដើរ', 'រង់ចាំ', 'សំបុត្រ', 'លិខិតឆ្លងដែន'], None),
     ]),
     ('u12', 'At home', 'Rooms, things and the kitchen', 'ផ្ទះ', [
-        ('Rooms', '🏠', ['បន្ទប់', 'ទ្វារ', 'បង្អួច', 'គ្រែ', 'ផ្ទះបាយ', 'បន្ទប់ទឹក'], None),
-        ('Things', '💡', ['ភ្លើង', 'កង្ហារ', 'ទូរទស្សន៍', 'ទូរស័ព្ទ', 'កុំព្យូទ័រ', 'តុ', 'កៅអី'], None),
-        ('Plates & spoons', '🥢', ['ចាន', 'ស្លាបព្រា', 'សម', 'ចង្កឹះ', 'កែវ', 'កាំបិត', 'ឆ្នាំង'], None),
+        ('Rooms', ['បន្ទប់', 'ទ្វារ', 'បង្អួច', 'គ្រែ', 'ផ្ទះបាយ', 'បន្ទប់ទឹក'], None),
+        ('Things', ['ភ្លើង', 'កង្ហារ', 'ទូរទស្សន៍', 'ទូរស័ព្ទ', 'កុំព្យូទ័រ', 'តុ', 'កៅអី'], None),
+        ('Plates & spoons', ['ចាន', 'ស្លាបព្រា', 'សម', 'ចង្កឹះ', 'កែវ', 'កាំបិត', 'ឆ្នាំង'], None),
     ]),
     ('u13', 'Animals', 'On the farm and in the wild', 'សត្វ', [
-        ('On the farm', '🐄', ['សត្វ', 'គោ', 'ជ្រូក', 'ទា', 'សេះ', 'ក្របី'], None),
-        ('Wild & at home', '🐘', ['ដំរី', 'ស្វា', 'ពស់', 'បក្សី', 'កណ្ដុរ', 'មូស', 'ឆ្កែ', 'ឆ្មា'], None),
+        ('On the farm', ['សត្វ', 'គោ', 'ជ្រូក', 'ទា', 'សេះ', 'ក្របី'], None),
+        ('Wild & at home', ['ដំរី', 'ស្វា', 'ពស់', 'បក្សី', 'កណ្ដុរ', 'មូស', 'ឆ្កែ', 'ឆ្មា'], None),
     ]),
     ('u14', 'Work & school', 'Jobs, the office and the classroom', 'ការងារ', [
-        ('Jobs', '👩‍🌾', ['កសិករ', 'ប៉ូលិស', 'ទាហាន', 'ចុងភៅ', 'កម្មករ', 'អ្នកនេសាទ'], None),
-        ('At work', '💼', ['ការងារ', 'ធ្វើការ', 'ការិយាល័យ', 'ក្រុមហ៊ុន', 'ប្រាក់ខែ', 'ចៅហ្វាយ', 'ប្រជុំ'], None),
-        ('At school', '📚', ['គ្រូ', 'គ្រូបង្រៀន', 'សិស្ស', 'រៀន', 'បង្រៀន', 'ថ្នាក់', 'សៀវភៅ', 'ក្រដាស', 'ប៊ិច', 'ខ្មៅដៃ'], None),
-        ('Languages', '🗣️', ['ភាសា', 'អង់គ្លេស', 'និយាយ', 'ចេះ', 'អក្សរ', 'ពាក្យ', 'ប្រយោគ', 'បកប្រែ', 'ចិន', 'បារាំង', 'វៀតណាម', 'ថៃ', 'អាមេរិក'], None),
+        ('Jobs', ['កសិករ', 'ប៉ូលិស', 'ទាហាន', 'ចុងភៅ', 'កម្មករ', 'អ្នកនេសាទ'], None),
+        ('At work', ['ការងារ', 'ធ្វើការ', 'ការិយាល័យ', 'ក្រុមហ៊ុន', 'ប្រាក់ខែ', 'ចៅហ្វាយ', 'ប្រជុំ'], None),
+        ('At school', ['គ្រូ', 'គ្រូបង្រៀន', 'សិស្ស', 'រៀន', 'បង្រៀន', 'ថ្នាក់', 'សៀវភៅ', 'ក្រដាស', 'ប៊ិច', 'ខ្មៅដៃ'], None),
+        ('Languages', ['ភាសា', 'អង់គ្លេស', 'និយាយ', 'ចេះ', 'អក្សរ', 'ពាក្យ', 'ប្រយោគ', 'បកប្រែ', 'ចិន', 'បារាំង', 'វៀតណាម', 'ថៃ', 'អាមេរិក'], None),
     ]),
     ('u15', 'Feelings', 'Happy, tired, afraid', 'ចិត្ត', [
-        ('How I feel', '😊', ['រីករាយ', 'ព្រួយ', 'ខឹង', 'ខ្លាច'], None),
-        ('Tired', '😴', ['ហត់', 'នឿយ', 'អស់កម្លាំង', 'អផ្សុក'], None),
-        ('Heart & mind', '💗', ['ចិត្ត', 'ចូលចិត្ត', 'ស្រឡាញ់', 'នឹក', 'ភ្ញាក់ផ្អើល', 'អៀន'], 'Many feeling words are built on ចិត្ត "heart": ចូលចិត្ត "to like" is literally "enter the heart".'),
-        ('Smile & cry', '😄', ['ញញឹម', 'សើច', 'យំ'], None),
+        ('How I feel', ['រីករាយ', 'ព្រួយ', 'ខឹង', 'ខ្លាច'], None),
+        ('Tired', ['ហត់', 'នឿយ', 'អស់កម្លាំង', 'អផ្សុក'], None),
+        ('Heart & mind', ['ចិត្ត', 'ចូលចិត្ត', 'ស្រឡាញ់', 'នឹក', 'ភ្ញាក់ផ្អើល', 'អៀន'], 'Many feeling words are built on ចិត្ត "heart": ចូលចិត្ត "to like" is literally "enter the heart".'),
+        ('Smile & cry', ['ញញឹម', 'សើច', 'យំ'], None),
     ]),
     ('u16', 'Little words', 'Questions, this and that, and, but', 'នេះ', [
-        ('Question words', '❓', ['ពេលណា', 'ហេតុអ្វី', 'ម៉េច', 'អី'], 'Question words go where the answer would go: លោកទៅណា? "you go where?"'),
-        ('This & that', '👉', ['នេះ', 'នោះ', 'ខ្លះ', 'មែន', 'មែនទេ', 'ពិត', 'ពិតជា'], None),
-        ('And, or, but', '🔗', ['និង', 'ឬ', 'ជាមួយ', 'សម្រាប់', 'ព្រោះ', 'ប្រសិនបើ', 'ប៉ុន្តែ', 'ផង', 'ដែរ', 'ទៀត'], None),
-        ('Not, already, will', '⏳', ['មិន', 'អត់', 'ហើយ', 'នឹង', 'បាន', 'អាច', 'ត្រូវ', 'ខុស'], 'To say "not", wrap the verb: មិន + verb + ទេ.'),
+        ('Question words', ['ពេលណា', 'ហេតុអ្វី', 'ម៉េច', 'អី'], 'Question words go where the answer would go: លោកទៅណា? "you go where?"'),
+        ('This & that', ['នេះ', 'នោះ', 'ខ្លះ', 'មែន', 'មែនទេ', 'ពិត', 'ពិតជា'], None),
+        ('And, or, but', ['និង', 'ឬ', 'ជាមួយ', 'សម្រាប់', 'ព្រោះ', 'ប្រសិនបើ', 'ប៉ុន្តែ', 'ផង', 'ដែរ', 'ទៀត'], None),
+        ('Not, already, will', ['មិន', 'អត់', 'ហើយ', 'នឹង', 'បាន', 'អាច', 'ត្រូវ', 'ខុស'], 'To say "not", wrap the verb: មិន + verb + ទេ.'),
     ]),
     ('u17', 'Everyday verbs', 'Want, know, go and do', 'ធ្វើ', [
-        ('Want & know', '❤️', ['ចង់', 'ដឹង', 'យល់', 'ជឿ', 'ស្គាល់', 'ចាំ', 'ភ្លេច', 'គិត', 'ត្រូវការ'], None),
-        ('Talking', '💬', ['សួរ', 'ឆ្លើយ', 'ប្រាប់', 'ហៅ', 'ថា', 'ស្ដាប់', 'សរសេរ', 'អាន', 'មើល', 'ឃើញ'], None),
-        ('Doing', '🔧', ['ធ្វើ', 'ជួយ', 'មាន', 'ប្រើ', 'រក', 'បាត់', 'ទទួល', 'ផ្ញើ', 'ចាប់ផ្ដើម', 'បញ្ចប់', 'លេង'], None),
-        ('Moving', '🏃', ['ចូល', 'ចេញ', 'អង្គុយ', 'ឈរ', 'រត់', 'ហែលទឹក', 'បើក', 'បិទ'], None),
-        ('Daily life', '🛁', ['ដេក', 'ងូតទឹក', 'លាង', 'ចំអិន', 'រស់', 'រៀបការ'], None),
+        ('Want & know', ['ចង់', 'ដឹង', 'យល់', 'ជឿ', 'ស្គាល់', 'ចាំ', 'ភ្លេច', 'គិត', 'ត្រូវការ'], None),
+        ('Talking', ['សួរ', 'ឆ្លើយ', 'ប្រាប់', 'ហៅ', 'ថា', 'ស្ដាប់', 'សរសេរ', 'អាន', 'មើល', 'ឃើញ'], None),
+        ('Doing', ['ធ្វើ', 'ជួយ', 'មាន', 'ប្រើ', 'រក', 'បាត់', 'ទទួល', 'ផ្ញើ', 'ចាប់ផ្ដើម', 'បញ្ចប់', 'លេង'], None),
+        ('Moving', ['ចូល', 'ចេញ', 'អង្គុយ', 'ឈរ', 'រត់', 'ហែលទឹក', 'បើក', 'បិទ'], None),
+        ('Daily life', ['ដេក', 'ងូតទឹក', 'លាង', 'ចំអិន', 'រស់', 'រៀបការ'], None),
     ]),
     ('u18', 'Describing things', 'Big, new, easy, many', 'ល្អ', [
-        ('Big & small', '📏', ['ល្អ', 'ធំ', 'តូច', 'វែង', 'ខ្លី', 'ខ្ពស់', 'ទាប'], 'Describing words come after the noun, and ណាស់ "very" comes after the describing word.'),
-        ('New & old', '✨', ['ស្អាត', 'ចាស់', 'ថ្មី', 'ធាត់', 'ស្គម', 'ស្រស់', 'កខ្វក់'], None),
-        ('Easy & hard', '🧩', ['ងាយ', 'ពិបាក', 'សំខាន់', 'ស្ងាត់', 'រវល់', 'ទំនេរ', 'លឿន'], None),
-        ('How much', '⚖️', ['ច្រើន', 'តិច', 'បន្តិច', 'ធ្ងន់', 'ស្រាល', 'ដូចគ្នា', 'ផ្សេង'], None),
+        ('Big & small', ['ល្អ', 'ធំ', 'តូច', 'វែង', 'ខ្លី', 'ខ្ពស់', 'ទាប'], 'Describing words come after the noun, and ណាស់ "very" comes after the describing word.'),
+        ('New & old', ['ស្អាត', 'ចាស់', 'ថ្មី', 'ធាត់', 'ស្គម', 'ស្រស់', 'កខ្វក់'], None),
+        ('Easy & hard', ['ងាយ', 'ពិបាក', 'សំខាន់', 'ស្ងាត់', 'រវល់', 'ទំនេរ', 'លឿន'], None),
+        ('How much', ['ច្រើន', 'តិច', 'បន្តិច', 'ធ្ងន់', 'ស្រាល', 'ដូចគ្នា', 'ផ្សេង'], None),
     ]),
 ]
 
@@ -954,8 +970,8 @@ introduced, order = set(), []
 for uid, title, sub, ukm, groups in UNITS:
     unit = {'id': uid, 'title': title, 'subtitle': sub, 'km': ukm, 'lessons': []}
     for g in groups:
-        gtitle, icon, kms, tip = g[0], g[1], g[2], g[3]
-        digs = g[4] if len(g) > 4 else []
+        gtitle, kms, tip = g[0], g[1], g[2]
+        digs = g[3] if len(g) > 3 else []
         ids_ = []
         for k in kms:
             if k not in by_km: problems.append(f'{uid}/{gtitle}: {k} is not a verified item'); continue
@@ -964,7 +980,7 @@ for uid, title, sub, ukm, groups in UNITS:
         parts = chunk(ids_)
         for pi, part in enumerate(parts):
             lid = f'{uid}-{len(unit["lessons"]) + 1}'
-            lesson = {'id': lid, 'title': gtitle + (f' {pi + 1}' if len(parts) > 1 else ''), 'icon': icon, 'items': part}
+            lesson = {'id': lid, 'title': gtitle + (f' {pi + 1}' if len(parts) > 1 else ''), 'items': part}
             if pi == 0 and tip: lesson['tip'] = tip
             if pi == 0 and digs: lesson['digits'] = digs
             unit['lessons'].append(lesson); order.append((lesson, set(introduced) - set().union(*[]) ))
@@ -995,5 +1011,13 @@ dump('script.json', {'source': 'Wikipedia: Khmer script (consonant, subscript, d
                      'consonants': consonants, 'vowels': vowels, 'combos': combos, 'independents': independents, 'marks': marks, 'digits': digit_list})
 dump('course.json', course)
 dump('letters.json', letters)
+# The table of sentences in SOURCES.md, between its two marks
+word = {it['id']: it for it in items}
+origin = lambda src: re.sub(r'\b(wiktionary|wikipedia):', lambda m: m[1].capitalize() + ', ', src[0].upper() + src[1:] if src.startswith('composed') else src)
+rows = [f"| {''.join(word[t]['km'] for t in s['tokens'])} | {' '.join(word[t]['rom'] for t in s['tokens'])} | {s['en']} | {origin(s['src'])} |" for s in sentences]
+path = os.path.join(HERE, '..', 'SOURCES.md')
+before, rest = open(path).read().split('<!-- sentences -->\n')
+after = rest.split('<!-- end of sentences -->\n')[1]
+open(path, 'w').write('\n'.join([before + '<!-- sentences -->', '', '| Khmer | Read | English | Where it is from |', '|---|---|---|---|', *rows, '', '<!-- end of sentences -->', '']) + after)
 print(f'items {len(items)}, sentences {len(sentences)}, units {len(course["units"])}, lessons {len(flat)}, letter groups {len(letter_groups)}, '
       f'combos {len(combos)}, independents {len(independents)}, marks {len(marks)}, subscripts taught {sum(len(g.get("subs", [])) for g in letter_groups)}')

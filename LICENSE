@@ -26,3 +26,6 @@ Course data (everything under data/) is adapted from English Wiktionary and
 English Wikipedia and is licensed under Creative Commons Attribution-ShareAlike
 4.0 International (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
 Attribution and the list of sources are in SOURCES.md.
+
+The fonts under fonts/ are Noto Serif Khmer and Fira Sans, cut down to the characters
+in use, under the SIL Open Font License 1.1: see fonts/LICENSE.txt.

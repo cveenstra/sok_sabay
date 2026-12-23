@@ -1,5 +1,5 @@
 """Fetch each candidate word's Khmer section from English Wiktionary and record its WT
-romanisation, IPA and senses in source/verified.json.
+romanization, IPA and senses in source/verified.json.
 Usage: python3 scripts/fetch_wiktionary.py scripts/source/candidates.txt   (lines: khmer|intended English)
 Pages are cached under scripts/source/html/ (not committed)."""
 import json,re,html,sys,time,urllib.parse,urllib.request,os,hashlib
@@ -29,7 +29,7 @@ def fetch(word):
     open(f,'w').write(t); return t
 def parse(k):
     if k in ('__MISSING__','__NOKHMER__'): return {'status':k.strip('_')}
-    wt=[strip(x) for x in re.findall(r'WT romanisation</a></i></th>\s*<td[^>]*>(.*?)</td>',k,re.S)]
+    wt=[strip(x) for x in re.findall(r'WT romani[sz]ation</a></i></th>\s*<td[^>]*>(.*?)</td>',k,re.S)]
     ipa=[strip(x) for x in re.findall(r'>IPA</a>.*?</th>\s*<td[^>]*>(.*?)</td>',k,re.S)]
     defs=[]
     for ol in re.findall(r'<ol>(.*?)</ol>',k,re.S):

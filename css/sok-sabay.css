@@ -1,0 +1,200 @@
+/* The face of the Khmer app: the krama, the checked scarf that everyone in Cambodia has. Red
+   and blue thread on white cloth by day, and a cloth dyed deep with lac by night. The bones
+   are in kit/kit.css. */
+@import url('../fonts/fonts.css');
+
+:root {
+  --text: 'Fira Sans', 'Noto Serif Khmer', 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --script: 'Noto Serif Khmer', 'Khmer MN', 'Leelawadee UI', serif;
+  --script-line: 2.1;
+  --round: 0px;
+  --paper: #ffffff; --surface: #ffffff; --ink: #2a0d14; --soft: #6b454e; --line: #ead3d7; --edge: #a4747e;
+  --paint: #a5122a; --on-paint: #ffffff; --fill: #c22139;
+  --good: #1a6b39; --good-ground: #e2f3e5; --bad: #8a4600; --bad-ground: #fdeed4;
+  --red: #b3132d; --blue: #23307a; --reading: #23307a; --writing: #2a0d14; --sign: #ffffff; --dots: #a4747e;
+  /* thread: red and blue, the white of the cloth, strings that wait, the pole */
+  --lac: #b3132d; --indigo: #23307a; --cotton: #ffffff; --string: #dcb7be; --pale: #ecd9dc; --wood: #5a2430; --hem: #2a0d14;
+}
+:root[data-look=dark] {
+  color-scheme: dark;
+  --paper: #2a0c14; --surface: #3a131d; --ink: #fff1ee; --soft: #e2b8bf; --line: #5e2b37; --edge: #b0717d;
+  --paint: #ffd9d4; --on-paint: #3a0a15; --fill: #e8495f;
+  --good: #a3e2ac; --good-ground: #1c4a33; --bad: #ffcf7a; --bad-ground: #5a3a12;
+  --red: #ff9ba6; --blue: #afc0ff; --reading: #f3c98b; --writing: #fff1ee; --sign: #3a131d; --dots: #b0717d;
+  --lac: #e8495f; --indigo: #f3c06a; --cotton: #571f2c; --string: #8c3c4a; --pale: #572633; --wood: #c98a94; --hem: #fff1ee;
+}
+.series-a { color: var(--red); }
+.series-o { color: var(--blue); }
+
+/* ---------- The weave ----------
+   Plain weave, as on a real loom: at every second crossing the string lies on top, at the
+   others the thread that goes across. The threads across are the background; the strings lie
+   over them, behind a mask of small squares. --t is one thread, --wide a whole and odd number
+   of threads, so that both edges of a cloth look the same. */
+.loom, .piece-of-cloth { --t: 2px; }
+.p0 .woven { --across: repeating-linear-gradient(var(--lac) 0 calc(5 * var(--t)), var(--cotton) 0 calc(10 * var(--t))); }
+.p1 .woven { --across: repeating-linear-gradient(var(--lac) 0 calc(10 * var(--t)), var(--cotton) 0 calc(12 * var(--t)), var(--lac) 0 calc(13 * var(--t)), var(--cotton) 0 calc(15 * var(--t))); }
+.p2 .woven { --across: repeating-linear-gradient(var(--lac) 0 calc(5 * var(--t)), var(--cotton) 0 calc(7 * var(--t)), var(--indigo) 0 calc(8 * var(--t)), var(--cotton) 0 calc(10 * var(--t))); }
+.p3 .woven { --across: repeating-linear-gradient(var(--lac) 0 calc(2 * var(--t)), var(--cotton) 0 calc(4 * var(--t))); }
+.p4 .woven { --across: repeating-linear-gradient(var(--lac) 0 calc(3 * var(--t)), var(--cotton) 0 calc(8 * var(--t)), var(--lac) 0 calc(9 * var(--t)), var(--cotton) 0 calc(14 * var(--t))); }
+.p5 .woven { --across: repeating-linear-gradient(var(--lac) 0 calc(5 * var(--t)), var(--cotton) 0 calc(8 * var(--t)), var(--lac) 0 calc(10 * var(--t)), var(--indigo) 0 calc(11 * var(--t)), var(--lac) 0 calc(13 * var(--t)), var(--cotton) 0 calc(16 * var(--t))); }
+.woven { --between-checks: var(--cotton); --one: min(var(--t), 9900% * var(--share)); display: block; position: relative; height: max(var(--one), 100% * var(--share)); height: max(var(--one), round(down, 100% * var(--share), var(--t))); background: var(--across); } /* the first word weaves a thread, however low the cloth is */
+.woven::after, .band, .stretch, .fresh { --edges: linear-gradient(var(--lac), var(--lac)) 0 0 / calc(2 * var(--t)) 100% no-repeat, linear-gradient(var(--lac), var(--lac)) 100% 0 / calc(2 * var(--t)) 100% no-repeat; --strings: linear-gradient(90deg, var(--between-checks, var(--cotton)) calc(2.5 * var(--t)), var(--lac) 0 calc(7.5 * var(--t)), var(--between-checks, var(--cotton)) 0) 50% 0 / calc(10 * var(--t)) 100%; }
+.woven::after { content: ''; position: absolute; inset: 0; background: var(--edges), var(--strings); mask: conic-gradient(#000 90deg, #0000 0 180deg, #000 0 270deg, #0000 0) 0 0 / calc(2 * var(--t)) calc(2 * var(--t)); }
+/* The strings, before anything is woven across them; pale ones where the way is not open yet */
+.band, .stretch, .fresh { --between-checks: var(--string); --gaps: repeating-linear-gradient(90deg, #0000 0 calc(var(--t) / 2), var(--paper) 0 var(--t)); background: var(--gaps), var(--edges), var(--strings); }
+.shut, .shut .stretch { background: var(--gaps), var(--string); }
+.shuttle, .art .shuttle { position: absolute; left: 50%; width: 50px; height: auto; transform: translate(-50%, -30%) rotate(-5deg); }
+.wood { fill: var(--wood); }
+.bobbin { fill: var(--paper); stroke: var(--wood); stroke-width: 1.2; }
+.wound { fill: none; stroke: var(--lac); stroke-width: 2.4; }
+.pole { position: absolute; z-index: 1; inset: 0 -7px auto; height: 9px; border-radius: 5px; background: var(--wood); }
+.tassel { position: relative; flex: 0 1 9px; min-width: 0; height: 36px; background: repeating-linear-gradient(90deg, var(--string) 0 1.5px, #0000 0 3px); }
+.tassel.tied { background: repeating-linear-gradient(90deg, var(--lac) 0 1.5px, #0000 0 3px); }
+.tassel.tied::before { content: ''; position: absolute; top: 9px; left: -1px; right: 0; height: 6px; border-radius: 3px; background: var(--lac); }
+
+/* ---------- The loom: the picture of progress ----------
+   Six long pieces of cloth side by side, three units on each; on a tall page three pieces with
+   six units each. */
+.loom { --lengths: 6; --between: 5px; --long: calc((100cqw - (var(--lengths) - 1) * var(--between)) / var(--lengths)); --wide: calc(var(--t) + round(down, calc(var(--long) - var(--t)), calc(2 * var(--t)))); position: relative; display: grid; grid-template-rows: minmax(0, 1fr) 44px; width: 100cqw; height: 100cqh; padding-top: 5px; }
+.cloth, .fringe { display: flex; justify-content: space-between; min-height: 0; }
+.pair { display: contents; }
+.length, .ends { display: flex; flex: none; min-width: 44px; width: var(--wide); }
+.length { flex-direction: column; min-height: 0; }
+.band { display: block; position: relative; flex: var(--n) 1 0; min-height: 44px; border-radius: 0; }
+.band + .band { border-top: var(--t) solid var(--hem); }
+.band:focus-visible { z-index: 2; outline-offset: -3px; }
+.band .shuttle { top: max(13px, 100% * var(--share)); } /* below the pole */
+.fringe { border-radius: 0; padding: 0; }
+.ends { justify-content: space-around; border-top: var(--t) solid var(--hem); }
+@container (min-height: 400px) and (max-aspect-ratio: 1 / 1) {
+  .loom { --lengths: 3; --between: 10px; }
+  .loom .pair { display: flex; flex: none; width: var(--wide); }
+  .loom .cloth .pair { flex-direction: column; }
+  .loom .cloth .length { display: contents; }
+  .loom .cloth .length + .length .band { border-top: var(--t) solid var(--hem); }
+  .loom .ends { width: auto; flex: 1; min-width: 0; }
+}
+@supports not (width: round(down, 5px, 2px)) { .loom { --wide: var(--long); } }
+
+/* ---------- One unit, large: on its page, and after a lesson with the threads that are new ---------- */
+.piece-of-cloth { --pace: min(0.17s, 1.9s / var(--added, 1)); position: relative; width: 100%; aspect-ratio: 1; container-type: size; padding: 5px 7px 0; }
+.stretch, .piece-of-cloth > .ends, .whole-one::after { --wide: calc(var(--t) + round(down, calc(100cqw - 14px - var(--t)), calc(2 * var(--t)))); width: var(--wide); margin-inline: auto; }
+/* Heights in cqh: that is the box inside the padding, in every browser. Safari counts a % from the outside. */
+.stretch { position: relative; height: 100cqh; }
+.piece-of-cloth > .pole { inset-inline: 0; }
+.art .shuttle { left: var(--rest); top: max(16px, 100% * var(--share)); width: clamp(36px, 42cqw, 110px); }
+.fresh { position: absolute; inset: calc(100% * var(--from)) 0 auto; height: calc(100% * var(--each) + var(--t)); clip-path: inset(0 0 0 100%); animation: lay var(--pace) linear calc(0.3s + var(--i) * var(--pace)) backwards; }
+.fresh.back { clip-path: inset(0 100% 0 0); }
+@keyframes lay { from { clip-path: inset(0); } }
+.page.result .art .shuttle { animation: ride var(--pace) ease-in-out 0.3s var(--added) alternate backwards, sink calc(var(--added) * var(--pace)) linear 0.3s backwards; }
+@keyframes ride { from { left: 14%; } to { left: 86%; } }
+@keyframes sink { from { top: max(16px, 100% * var(--was)); } }
+.art .whole-one .shuttle { visibility: hidden; }
+.page.result .art .whole-one .shuttle { animation: ride var(--pace) ease-in-out 0.3s var(--added) alternate backwards, sink calc(var(--added) * var(--pace)) linear 0.3s backwards, seen calc(var(--added) * var(--pace)) 0.3s backwards; }
+@keyframes seen { from, to { visibility: visible; } }
+/* A finished one is cut from the loom and gets its tassels */
+.whole-one .stretch { height: calc(100cqh - 38px); border-bottom: var(--t) solid var(--hem); }
+.whole-one::after { content: ''; position: absolute; inset: auto 0 0; height: 37px; background: radial-gradient(ellipse 6px 4px at 50% 10px, var(--lac) 96%, #0000) 0 0 / 18px 100% round no-repeat, linear-gradient(90deg, #0000 calc(50% - 4px), var(--lac) 0 calc(50% - 2px), #0000 0 calc(50% - 1px), var(--lac) 0 calc(50% + 1px), #0000 0 calc(50% + 2px), var(--lac) 0 calc(50% + 4px), #0000 0) 0 0 / 18px 100% round no-repeat; }
+/* The fringe, large: the hem of the cloth, loose strings, and a tassel knotted for each set of letters */
+.letters-end .stretch { height: 42cqh; border-bottom: var(--t) solid var(--hem); }
+.piece-of-cloth > .ends { height: 56cqh; border: 0; }
+.letters-end .tassel { flex: 1 1 0; height: 100%; background: linear-gradient(90deg, var(--string) 1.5px, #0000 0) 1px 0 / calc((100% + 1px) / 3) 100%; }
+.letters-end .tassel.tied { background: repeating-linear-gradient(90deg, var(--lac) 0 2px, #0000 0 2.75px); clip-path: polygon(10% 0, 90% 0, 72% 14px, 100% 24px, 86% 34px, 100% 100%, 0 100%, 14% 34px, 0 24px, 28% 14px); }
+.letters-end .tassel.tied::before { top: 14px; left: 0; height: 20px; border-radius: 0; }
+@container (min-width: 200px) { .stretch, .piece-of-cloth > .ends, .whole-one::after { --t: 3px; } }
+/* A cloth can be a little shorter: on a tablet, too, the next unit has its line under it */
+@container (min-height: 660px) { .up-next { display: flex; } }
+
+/* ---------- The frame around the writing: a cloth that hangs ----------
+   A red thread at the top, checks and a fringe at the bottom. */
+.sign, .tip { --t: 1.5px; --checks: calc(15 * var(--t)); --hang: 9px; position: relative; border: 0; padding-top: 10px; padding-bottom: calc(var(--checks) + var(--hang) + 8px); background: repeating-linear-gradient(90deg, var(--lac) 0 1.5px, var(--paper) 0 4.5px) bottom / 100% var(--hang) no-repeat, linear-gradient(var(--lac), var(--lac)) 0 5px / 100% 1.5px no-repeat, linear-gradient(var(--line), var(--line)) 0 0 / 1.5px 100% no-repeat, linear-gradient(var(--line), var(--line)) 100% 0 / 1.5px 100% no-repeat, linear-gradient(var(--line), var(--line)) 0 0 / 100% 1.5px no-repeat, var(--sign); }
+@media (max-width: 699px) { .sign { padding-inline: 6px; } } /* ភាសាអង់គ្លេស, “English”, is one long word */
+.sign::before, .sign::after, .tip::before, .tip::after { content: ''; position: absolute; inset: auto 0 var(--hang); height: var(--checks); }
+.sign::before, .tip::before { background: repeating-linear-gradient(var(--lac) 0 calc(5 * var(--t)), var(--cotton) 0 calc(7 * var(--t)), var(--indigo) 0 calc(8 * var(--t)), var(--cotton) 0 calc(10 * var(--t))); }
+.sign::after, .tip::after { background: repeating-linear-gradient(90deg, var(--lac) 0 calc(5 * var(--t)), var(--cotton) 0 calc(10 * var(--t))); mask: conic-gradient(#000 90deg, #0000 0 180deg, #000 0 270deg, #0000 0) 0 0 / calc(2 * var(--t)) calc(2 * var(--t)); }
+@media (max-height: 659px) { .sign, .tip { --t: 1px; --hang: 6px; padding-top: 9px; padding-bottom: calc(var(--checks) + var(--hang) + 4px); } }
+.tight .keys .sign { border: 0; padding-block: 2px; background: var(--sign); }
+.tight .keys .sign::before, .tight .keys .sign::after { display: none; }
+/* Without a foot or a low vowel there is much room under a line: the next one comes closer */
+.sign :is(.script, .glyph).high:not(:last-child) { margin-bottom: -0.32em; }
+.rule .sign { padding-bottom: calc(var(--checks) + var(--hang) + 5px); }
+@container (min-height: 170px) and (max-height: 240px) and (max-aspect-ratio: 7 / 5) { .head { grid-template-columns: 44cqw minmax(0, 1fr); } }
+.piece small { max-width: 11em; text-align: center; text-wrap: balance; }
+/* The two series, side by side: red thread and blue thread */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.two > span { padding-inline: 0.6em; }
+.two > span + span { border-left: 1.5px solid var(--line); }
+.two small { display: block; }
+.facts { display: grid; gap: 6px; font-size: 1.0625rem; line-height: 1.3; }
+
+/* A line of English with Khmer in it: room for what stands over and under the letters */
+p:not(.script, .glyph):has(.writing) { --high: 1.7; line-height: 1.7; }
+p:not(.script, .glyph) .writing { font-size: 1.12em; line-height: 1; }
+
+/* ---------- The rhythm: fields that share their lines, like the checks of a cloth ---------- */
+.options, .pairs .column { gap: 1.5px; }
+.pairs { column-gap: 14px; }
+.option, .half, .page:is(.words, .set, .chart) .parts > :not(.lead, .heading) { box-shadow: 0 0 0 1.5px var(--edge); }
+.option.rest { box-shadow: 0 0 0 1.5px var(--line); }
+.option:is(.right, .wrong) { z-index: 1; } /* its check mark lies over the line that it shares */
+.option:has(small) .glyph { line-height: 1.6; } /* a letter alone, with its name under it */
+.main { position: relative; }
+/* A seam all around. Not a dashed border: Safari draws that only above and below. */
+.main:not([aria-disabled=true])::before { content: ''; position: absolute; inset: 5px; --stitch: currentColor 4px, #0000 0; background: linear-gradient(90deg, var(--stitch)) 0 0 / 7px 1.5px round no-repeat, linear-gradient(90deg, var(--stitch)) 0 100% / 7px 1.5px round no-repeat, linear-gradient(var(--stitch)) 0 0 / 1.5px 7px no-repeat round, linear-gradient(var(--stitch)) 100% 0 / 1.5px 7px no-repeat round; opacity: 0.55; pointer-events: none; }
+.tab[aria-current] { background: repeating-linear-gradient(90deg, var(--paint) 0 9px, #0000 0 14px) top / 100% 3px no-repeat; }
+/* How far a lesson is: strings, and what is woven across them so far */
+.done-so-far { gap: 1.5px; }
+.done-so-far i { height: 14px; border: 0; border-radius: 0; background: repeating-linear-gradient(90deg, var(--string) 0 1.5px, #0000 0 4.5px); }
+.done-so-far .read { background: var(--string); }
+.done-so-far .right { background: var(--lac); }
+.done-so-far .missed { background: linear-gradient(var(--lac), var(--lac)) 0 0 / 100% 3px no-repeat, linear-gradient(var(--lac), var(--lac)) 0 100% / 100% 3px no-repeat, var(--bad-ground); }
+.done-so-far .shown { background: linear-gradient(var(--lac), var(--lac)) 0 100% / 100% 50% no-repeat, var(--string); }
+.done-so-far .now { background: var(--hem); }
+
+/* ---------- Pages ---------- */
+.page:is(.unit, .units, .words, .letters, .set, .chart) .parts { gap: 1.5px; }
+.page:is(.unit, .letters, .set, .chart) .parts > :is(.lead, .heading, .unit-head) { padding-bottom: 10px; }
+.parts > .heading:not(:first-child) { padding-top: 14px; }
+.parts > :is(.cell, .result) { box-shadow: 0 0 0 1.5px var(--edge); }
+.rule > p { text-wrap: balance; }
+.page.letters { --cols: 2; --row-most: 170px; }
+.page.set { --cols: 2; --row-most: 230px; }
+.page.set:has(.row) { --row-most: 144px; }
+.page.chart { --cols: 4; --row-most: 130px; }
+.cell.set { gap: 0; padding-block: 0 9px; }
+.cell.set .writing { font-size: 1.3125rem; font-weight: 600; }
+.cell.set > span:not(.writing) { font-size: 1rem; }
+.cell.set .fill { margin-top: 5px; }
+.page.chart .symbol { min-height: 112px; padding: 2px; }
+.mark .glyph { flex: none; width: 44px; font-size: 2rem; text-align: center; }
+.page.set .mark .glyph { width: 76px; font-size: 3.25rem; }
+
+@media (max-width: 699px) { .parts > .cell.alone { grid-column: 1 / -1; } }
+@media (min-height: 700px) and (max-width: 699px) {
+  .options:not(.big) { grid-template-columns: minmax(0, 1fr); }
+  .options:not(.big) .option { min-height: clamp(50px, calc(6.7 * var(--h)), 62px); padding-inline: 14px; text-align: start; }
+  .options:not(.big) .option:is(.right, .wrong) { padding-right: 52px; }
+  .options:not(.big) .option > .icon { top: calc(50% - 14px); right: 12px; width: 28px; height: 28px; }
+}
+
+/* ---------- A tablet, a computer: thicker threads, more fields in a row ---------- */
+@media (min-width: 700px) and (min-height: 700px), (min-width: 900px) {
+  .sign, .tip { --t: 2px; --hang: 12px; }
+  .page:not(.probe) :is(.hero, .grow) > .sign { padding-inline: 32px; }
+  .wide .sign { padding-bottom: calc(var(--checks) + var(--hang) + 10px); }
+  .rule .sign, .wide .rule .sign { --t: 1.5px; --hang: 9px; padding-block: 10px calc(var(--checks) + var(--hang) + 6px); }
+  .page.letters { --cols: 3; }
+  .page.set { --cols: 4; --row-most: 240px; }
+  .page.chart { --cols: 6; --row-most: 150px; }
+  .cell.set { padding-bottom: 14px; }
+  .cell.set .writing { font-size: 1.875rem; }
+  .cell.set > span:not(.writing) { font-size: 1.125rem; }
+}
+@media (min-width: 900px) {
+  .page.letters { --cols: 5; }
+  .page.set { --cols: 5; }
+  .page.chart { --cols: 11; --row-most: 176px; }
+  .wide .page.grammar { --cols: 2; }
+  .wide .page.grammar .rule { grid-column: auto; align-content: space-between; }
+}

@@ -157,7 +157,8 @@
     "rom": "kdaw",
     "en": "hot",
     "item": "hot"
-   }
+   },
+   "same_foot": "c16"
   },
   {
    "id": "c12",
@@ -225,7 +226,8 @@
     "rom": "vŏət",
     "en": "wat, pagoda, Buddhist temple",
     "item": "pagoda"
-   }
+   },
+   "same_foot": "c11"
   },
   {
    "id": "c17",
@@ -609,8 +611,8 @@
    "id": "v14",
    "char": "◌ៃ",
    "example": "អៃ",
-   "ipa_a": "[ej]",
-   "ipa_o": "[aj]",
+   "ipa_a": "[aj]",
+   "ipa_o": "[ɨj]",
    "rom_a": "ai",
    "rom_o": "ey"
   },
@@ -866,6 +868,7 @@
    "name_km": "និគ្គហិត",
    "name_rom": "nĭkkôhĕt",
    "summary": "Adds a final m sound and makes the vowel nasal and short.",
+   "short": "adds a final m",
    "example": {
     "km": "ធំ",
     "rom": "thom",
@@ -880,6 +883,7 @@
    "name_km": "រះមុខ",
    "name_rom": "reăhmŭkh",
    "summary": "Adds a final h sound after the vowel.",
+   "short": "adds a final h",
    "example": {
     "km": "កោះ",
     "rom": "kɑh",
@@ -894,6 +898,7 @@
    "name_km": "យុគលពិន្ទុ",
    "name_rom": "yŭkoălpĭntŭ",
    "summary": "Shows a short vowel followed by a glottal stop.",
+   "short": "a short vowel, then a glottal stop",
    "example": {
     "km": "កុម្ភៈ",
     "rom": "komphĕəʼ",
@@ -908,6 +913,7 @@
    "name_km": "បន្តក់",
    "name_rom": "bânták",
    "summary": "Written over a final consonant: shortens the vowel before it.",
+   "short": "makes the vowel before it short",
    "example": {
     "km": "កង់",
     "rom": "kɑng",
@@ -922,6 +928,7 @@
    "name_km": "មូសិកទន្ត",
    "name_rom": "musĕkâtônd",
    "summary": "Turns some o-series letters (ង ញ ម យ រ វ) into a-series. On ប it gives a p sound.",
+   "short": "turns o-series letters into a-series",
    "example": {
     "km": "ញ៉ាំ",
     "rom": "ñam",
@@ -936,6 +943,7 @@
    "name_km": "ត្រីស័ព្ទ",
    "name_rom": "treisăpt",
    "summary": "Turns some a-series letters (ស ហ ប អ) into o-series.",
+   "short": "turns a-series letters into o-series",
    "example": {
     "km": "ប៊ិច",
     "rom": "bɨc",
@@ -950,6 +958,7 @@
    "name_km": "ទណ្ឌឃាដ",
    "name_rom": "tôndôkhéad",
    "summary": "Written over a final consonant to show it is silent.",
+   "short": "makes its letter silent",
    "example": {
     "km": "សប្តាហ៍",
     "rom": "sappədaa",
@@ -964,10 +973,11 @@
    "name_km": "របាទ",
    "name_rom": "rôbat",
    "summary": "In Sanskrit loanwords. The letter under it and the mark itself are usually silent.",
+   "short": "silent, in words from Sanskrit",
    "example": {
     "km": "ពណ៌",
     "rom": "pɔə",
-    "en": "colour",
+    "en": "color",
     "item": "colour"
    }
   },
@@ -978,6 +988,7 @@
    "name_km": "សំយោគសញ្ញា",
    "name_rom": "sâmyoŭk sânhnhéa",
    "summary": "In some Sanskrit and Pali loanwords: marks a particular short vowel.",
+   "short": "a short vowel, in words from Sanskrit and Pali",
    "example": {
     "km": "នំបុ័ង",
     "rom": "num pang",

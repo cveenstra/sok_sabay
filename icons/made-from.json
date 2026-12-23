@@ -1,0 +1,22 @@
+{
+ "icons/icon-192.png": {
+  "from": "icons/icon.svg",
+  "size": 192,
+  "sha256": "a31cc0fc722a70b3edac902ddec2426c3787fd21e690c5ee295a3787be69bd61"
+ },
+ "icons/icon-512.png": {
+  "from": "icons/icon.svg",
+  "size": 512,
+  "sha256": "a31cc0fc722a70b3edac902ddec2426c3787fd21e690c5ee295a3787be69bd61"
+ },
+ "icons/plate-180.png": {
+  "from": "icons/plate.svg",
+  "size": 180,
+  "sha256": "0bdac56b5284a0d15df3285febc95c6a0fbb43e4976e3a378389dedf4c2b4d90"
+ },
+ "icons/plate-512.png": {
+  "from": "icons/plate.svg",
+  "size": 512,
+  "sha256": "0bdac56b5284a0d15df3285febc95c6a0fbb43e4976e3a378389dedf4c2b4d90"
+ }
+}

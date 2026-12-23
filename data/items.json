@@ -2566,8 +2566,8 @@
    "id": "colour",
    "km": "ពណ៌",
    "rom": "pɔə",
-   "en": "colour",
-   "cat": "colour",
+   "en": "color",
+   "cat": "color",
    "src": "wiktionary:ពណ៌",
    "ipa": "/pŏə/",
    "note": "Ends with the mark ៌, which is silent here."
@@ -2577,7 +2577,7 @@
    "km": "ក្រហម",
    "rom": "krɑhɑɑm",
    "en": "red",
-   "cat": "colour",
+   "cat": "color",
    "src": "wiktionary:ក្រហម",
    "ipa": "/krɑ.ˈhɑːm/"
   },
@@ -2586,7 +2586,7 @@
    "km": "ខៀវ",
    "rom": "khiəw",
    "en": "blue",
-   "cat": "colour",
+   "cat": "color",
    "src": "wiktionary:ខៀវ",
    "ipa": "/kʰiəw/"
   },
@@ -2595,7 +2595,7 @@
    "km": "បៃតង",
    "rom": "baytɑɑng",
    "en": "green",
-   "cat": "colour",
+   "cat": "color",
    "src": "wiktionary:បៃតង",
    "ipa": "/ɓaj.ˈtɑːŋ/"
   },
@@ -2604,7 +2604,7 @@
    "km": "លឿង",
    "rom": "lɨəng",
    "en": "yellow",
-   "cat": "colour",
+   "cat": "color",
    "src": "wiktionary:លឿង",
    "ipa": "/lɨəŋ/"
   },
@@ -2613,7 +2613,7 @@
    "km": "ស",
    "rom": "sɑɑ",
    "en": "white",
-   "cat": "colour",
+   "cat": "color",
    "src": "wiktionary:ស",
    "ipa": "/sɑː/",
    "note": "Also a letter of the alphabet."
@@ -2623,7 +2623,7 @@
    "km": "ខ្មៅ",
    "rom": "khmaw",
    "en": "black",
-   "cat": "colour",
+   "cat": "color",
    "src": "wiktionary:ខ្មៅ",
    "ipa": "/kʰmaw/"
   },
@@ -2631,8 +2631,8 @@
    "id": "grey",
    "km": "ប្រផេះ",
    "rom": "prɑpheh",
-   "en": "grey",
-   "cat": "colour",
+   "en": "gray",
+   "cat": "color",
    "src": "wiktionary:ប្រផេះ",
    "ipa": "/prɑ.ˈpʰeh/"
   },
@@ -2641,17 +2641,17 @@
    "km": "ផ្កាឈូក",
    "rom": "phkaa chuuk",
    "en": "lotus flower; pink",
-   "cat": "colour",
+   "cat": "color",
    "src": "wiktionary:ផ្កាឈូក",
    "ipa": "/pʰkaː ˈcʰuːk/",
-   "note": "Pink is ពណ៌ផ្កាឈូក, \"lotus colour\"."
+   "note": "Pink is ពណ៌ផ្កាឈូក, \"lotus color\"."
   },
   {
    "id": "gold",
    "km": "មាស",
    "rom": "miəh",
    "en": "gold",
-   "cat": "colour",
+   "cat": "color",
    "src": "wiktionary:មាស",
    "ipa": "/miəh/"
   },
