@@ -73,6 +73,7 @@ npm test                               # the parts, the contract, fonts, colors,
 node scripts/check-data.mjs            # the course data
 node scripts/check-questions.mjs       # every question that the app can ask
 npm run walk                           # every kind of screen, in twelve windows, by day and by night
+npm run wider                          # the same with letters a little wider, as Linux and some phones set them
 npm run every                          # every screen and every question there is, in three windows
 npm run flows                          # what a person does: lessons, reloads, backups, offline, a new version
 npm run guards                         # takes one guard out at a time: a check must fail each time
